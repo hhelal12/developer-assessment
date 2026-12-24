@@ -1,0 +1,17 @@
+
+/auth.json
+
+/app/etc/env.php
+
+.env
+
+/vendor/
+node_modules/
+
+/generated/
+/var/
+/pub/static/
+
+/pub/media/
+*.sql
+*.sql.gz
