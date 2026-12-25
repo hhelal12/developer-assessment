@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e7931b572862c3931c551cd1ab6e86b0",
+    "content-hash": "7c2ff671943c4d82d402fa198a3e0911",
     "packages": [
         {
             "name": "2tvenom/cborencode",
@@ -2770,6 +2770,51 @@
             "time": "2025-11-09T21:32:06+01:00"
         },
         {
+            "name": "hyva-themes/magento2-luma-checkout",
+            "version": "1.1.7",
+            "dist": {
+                "type": "zip",
+                "url": "https://hyva-themes.repo.packagist.com/magento-test-pf7zcny/dists/hyva-themes/magento2-luma-checkout/1.1.7.0/4a77fd88723415e64fbec10e2d40dc650a2e15d0.zip",
+                "reference": "4a77fd88723415e64fbec10e2d40dc650a2e15d0",
+                "mirrors": [
+                    {
+                        "url": "https://hyva-themes.repo.packagist.com/magento-test-pf7zcny/dists/%package%/%version%/r%reference%.%type%",
+                        "preferred": true
+                    }
+                ]
+            },
+            "require": {
+                "hyva-themes/magento2-theme-fallback": "*",
+                "magento/framework": "*",
+                "magento/module-checkout": ">=100.3.0"
+            },
+            "type": "magento2-module",
+            "autoload": {
+                "files": [
+                    "src/registration.php"
+                ],
+                "psr-4": {
+                    "Hyva\\LumaCheckout\\": "src/"
+                }
+            },
+            "notification-url": "https://hyva-themes.repo.packagist.com/magento-test-pf7zcny/downloads/",
+            "license": [
+                "OSL-3.0"
+            ],
+            "authors": [
+                {
+                    "name": "Hyvä Themes B.V.",
+                    "email": "info@hyva.io"
+                }
+            ],
+            "description": "Luma Fallback Checkout for Hyvä Themes",
+            "support": {
+                "source": "https://gitlab.hyva.io/hyva-themes/magento2-luma-checkout/-/tree/1.1.7",
+                "issues": "https://gitlab.hyva.io/hyva-themes/magento2-luma-checkout/-/issues"
+            },
+            "time": "2025-11-04T16:55:16+01:00"
+        },
+        {
             "name": "hyva-themes/magento2-mollie-theme-bundle",
             "version": "1.1.0",
             "dist": {
@@ -2864,6 +2909,49 @@
                 "issues": "https://gitlab.hyva.io/hyva-themes/magento2-order-cancellation-webapi/-/issues"
             },
             "time": "2026-12-11T11:49:23+01:00"
+        },
+        {
+            "name": "hyva-themes/magento2-theme-fallback",
+            "version": "1.0.5",
+            "dist": {
+                "type": "zip",
+                "url": "https://hyva-themes.repo.packagist.com/magento-test-pf7zcny/dists/hyva-themes/magento2-theme-fallback/1.0.5.0/0e2bbc9bffffd8f057f162944d68b3d25c436854.zip",
+                "reference": "0e2bbc9bffffd8f057f162944d68b3d25c436854",
+                "mirrors": [
+                    {
+                        "url": "https://hyva-themes.repo.packagist.com/magento-test-pf7zcny/dists/%package%/%version%/r%reference%.%type%",
+                        "preferred": true
+                    }
+                ]
+            },
+            "require": {
+                "magento/framework": "*"
+            },
+            "type": "magento2-module",
+            "autoload": {
+                "files": [
+                    "src/registration.php"
+                ],
+                "psr-4": {
+                    "Hyva\\ThemeFallback\\": "src/"
+                }
+            },
+            "notification-url": "https://hyva-themes.repo.packagist.com/magento-test-pf7zcny/downloads/",
+            "license": [
+                "OSL-3.0"
+            ],
+            "authors": [
+                {
+                    "name": "Hyvä Themes B.V.",
+                    "email": "info@hyva.io"
+                }
+            ],
+            "description": "Allow for Hyvä Themes to fall back to regular Magento themes on specific routes.",
+            "support": {
+                "source": "https://gitlab.hyva.io/hyva-themes/magento2-theme-fallback/-/tree/1.0.5",
+                "issues": "https://gitlab.hyva.io/hyva-themes/magento2-theme-fallback/-/issues"
+            },
+            "time": "2026-12-11T09:52:00+00:00"
         },
         {
             "name": "hyva-themes/magento2-theme-module",
