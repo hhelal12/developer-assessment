@@ -34,27 +34,33 @@ class CategoryEcoPanel extends Template
         parent::__construct($context, $data);
     }
 
-    public function getRatings(): array
+        public function getRatings(): array
     {
         $category = $this->registry->registry('current_category');
         if (!$category) {
             return [];
         }
 
+        //pagenation
+        $page = max(1, (int) $this->getRequest()->getParam('p', 1));
+        $limit = (int) $this->getRequest()->getParam('product_list_limit', 12);
+        $limit = ($limit > 0 && $limit <= 36) ? $limit : 12;
+
         $collection = $this->collectionFactory->create();
-        $collection->addCategoryFilter($category)
+        $collection->addAttributeToSelect('*')
+            ->addCategoryFilter($category)
             ->addStoreFilter()
             ->addAttributeToFilter('status', Status::STATUS_ENABLED)
             ->addAttributeToFilter('visibility', ['in' => [
                 Visibility::VISIBILITY_IN_CATALOG,
                 Visibility::VISIBILITY_BOTH,
             ]])
-            ->setOrder('entity_id', 'ASC');
+            ->addAttributeToSort('position', 'ASC')
+            ->setPageSize($limit)
+            ->setCurPage($page);
 
-        $storeId = (int) $this->_storeManager->getStore()->getId();
         $ratings = [];
-        foreach ($collection->getAllIds() as $productId) {
-            $product = $this->productRepository->getById((int) $productId, false, $storeId, true);
+        foreach ($collection as $product) {
             $ratings[] = [
                 'name' => (string) $product->getName(),
                 'rating' => $this->calculator->calculate($product),
@@ -64,4 +70,38 @@ class CategoryEcoPanel extends Template
 
         return $ratings;
     }
+
+    // public function getRatings(): array
+    // {
+    //     $category = $this->registry->registry('current_category');
+    //     if (!$category) {
+    //         return [];
+    //     }
+
+    //     $collection = $this->collectionFactory->create();
+    //     $collection->addCategoryFilter($category)
+    //         ->addStoreFilter()
+    //         ->addAttributeToFilter('status', Status::STATUS_ENABLED)
+    //         ->addAttributeToFilter('visibility', ['in' => [
+    //             Visibility::VISIBILITY_IN_CATALOG,
+    //             Visibility::VISIBILITY_BOTH,
+    //         ]])
+    //         ->setOrder('entity_id', 'ASC');
+
+    //     $storeId = (int) $this->_storeManager->getStore()->getId();
+    //     $collection->addAttributeToSelect('*');
+                
+        
+    //      $ratings = [];
+    //  foreach ($collection->getAllIds() as $productId) {
+    //      $product = $this->productRepository->getById((int) $productId, false, $storeId, true);
+    //      $ratings[] = [
+    //          'name' => (string) $product->getName(),
+    //          'rating' => $this->calculator->calculate($product),
+    //          'materials' => implode(', ', $this->calculator->getMaterials($product)),
+    //      ];
+    //  }
+
+    //      return $ratings;
+    //  }
 }

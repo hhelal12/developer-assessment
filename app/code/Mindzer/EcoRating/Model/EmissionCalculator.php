@@ -5,7 +5,7 @@ namespace Mindzer\EcoRating\Model;
 
 class EmissionCalculator
 {
-    const ITERATIONS = 250000;
+    const ITERATIONS = 500;
     const MATERIAL_UNCERTAINTY = 0.18;
     const WEIGHT_UNCERTAINTY = 0.07;
     const CONFIDENCE_BAND = 0.25;
