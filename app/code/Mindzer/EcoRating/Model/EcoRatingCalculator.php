@@ -65,17 +65,19 @@ class EcoRatingCalculator
 
     public function calculate(ProductInterface $product): string
     {
-        $variants = [$product];
+     $variants = [$product];
         if ($product->getTypeId() === Configurable::TYPE_CODE) {
-            $variants = $product->getTypeInstance()->getUsedProducts($product) ?: [$product];
+            // Load all variants at once the report
+            $variants = $product->getTypeInstance()
+                ->getUsedProductCollection($product)
+                ->addAttributeToSelect(['weight', 'material'])
+                ->addFilterByRequiredOptions()
+                ->getItems() ?: [$product];
         }
 
-        $storeId = (int) $this->storeManager->getStore()->getId();
         $scores = [];
         foreach ($variants as $variant) {
-            $variant = $this->productRepository->getById((int) $variant->getId(), false, $storeId, true);
-            $materials = $this->getMaterials($variant) ?: $this->getMaterials($product);
-            $weight = max((float) $variant->getWeight(), self::MIN_WEIGHT_KG);
+            $materials = $this->getMaterials($variant) ?: $this->getMaterials($product);            $weight = max((float) $variant->getWeight(), self::MIN_WEIGHT_KG);
             $scores[] = $this->getCo2PerKg($materials) * $weight;
         }
 
