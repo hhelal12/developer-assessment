@@ -3,9 +3,12 @@
 ## Summary
 | Part | Status | Time spent |
 |---|---|---|
-| 1. Setup | [part] | [hours] |
-| 2. Gift Message Plus and fix pages| [Completed] | [hours] |
-| 3. Slow category pages | Completed | [hours] |
+| 1. Setup | [Completed] | [5 to 8 hours] |
+| 2. Gift Message Plus and fix pages| [Completed] | [4 to 7 hours] |
+| 3. Slow category pages | [Completed] | [3 to 5 hours] |
+| 5. Supplier | [Completed] | [2 to 4 hours] |
+
+*Times are approximate and estimated afterwards.*
 
 ## Part 1: Set up the project
 
@@ -13,9 +16,19 @@
 - I compared ways to set up the environment (Docker or a local installation) and chose Docker, because I expected it to be easier to maintain.
 - [Magento version, Hyvä installation, child theme, custom modules]
 
+### Child theme
+- I created `Mindzer/default` in `app/design/frontend/`, with `Hyva/default` as its parent. It has `registration.php` and `theme.xml`.
+- I copied the parent's `web` folder, added the parent theme to `hyva.config.json` so Tailwind also scans its templates, and built the CSS.
+- I applied the theme in Content > Design > Configuration.
+- I overrode `hero.phtml` (home page banner) and `product/list/item.phtml` (hover effect on product cards).
+
+
 ### Problems and solutions
 - On 24/12, Adobe Commerce Marketplace was under maintenance, which blocked my Magento installation. Meanwhile, I got the Hyvä theme licence.
 - I installed Magento Open Source with Docker, using Mark Shust's docker-magento environment.
+- Copying the parent's `web` folder failed with "No such file or directory". Hyvä was in the container's `vendor` folder but not on my computer. I fixed it with `bin/copyfromcontainer vendor/hyva-themes`.
+- My theme changes on my computer were not synced to the container automatically. I used `bin/copytocontainer`, built the CSS, and copied the result back.
+- Running `bin/magento` inside `src` failed with "pdo_mysql extension is not installed", because it used my computer's PHP. I run it from the `magento` folder, so it runs in the container.
 
 While waiting, I also tested the supplier API in Postman and saw 20 items.
 
@@ -103,3 +116,51 @@ Cache conditions: [full page cache on/off, first or repeat load]
 ### Limitations
 - The panel shows ratings for the current page only.
 - It does not follow filters or other sort orders.
+
+
+## Part 5: Display products from the supplier API
+
+### What I did
+I built a new module, `Mindzer_SupplierProducts`, that shows the supplier's
+products on the product view page. I used an AI assistant for guidance and code.
+
+- Settings are in Stores > Configuration > Mindzer > Supplier Products:
+  Enabled, API URL, Token and Private Key.
+- The token and private key are stored encrypted and are not in the code.
+
+### How I handled the API
+The products are not imported into the Magento catalog. They are fetched
+when needed and cached.
+
+- `ApiClient` sends the `Token` and `Private-Key` headers and reads all pages
+  using `meta.total_pages` (30 products on 2 pages).
+- `ProductProvider` caches a successful result for 15 minutes.
+- If the API fails, the error is logged, the section is hidden and the empty
+  result is cached for 1 minute. The request timeout is 5 seconds.
+- A special price is used only between `special_from` and `special_to`.
+
+### Assumptions about the data
+- Prices are in the currency the API returns (BHD), shown with 3 decimals
+  and not converted.
+- The API returns `tax: "10"` but does not say if prices include it, so I
+  show prices as given.
+
+- A maximum of 50 pages is read, to prevent an endless loop.
+
+
+### Problem and solution
+- **Symptom:** The supplier section did not appear.
+- **How I found the cause:** `var/log/system.log` showed that the API
+  returned status 400.
+- **Root cause:** The token and private key were decrypted twice: by Magento
+  (backend model in `config.xml`) and again in `Config.php`.
+- **Fix:** Removed the second decryption.
+
+### Result
+The product page shows all 30 products with names and prices.
+
+### Limitations
+- Full page cache can keep old prices, or a hidden section, longer than the
+  module's cache times.
+- After changing the token or private key, the cache must be flushed.
+- Supplier products cannot be added to the cart.
