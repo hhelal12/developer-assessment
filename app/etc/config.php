@@ -370,6 +370,7 @@ return [
         'Hyva_LumaCheckout' => 1,
         'Mindzer_EcoRating' => 1,
         'Mindzer_GiftMessagePlus' => 1,
+        'Mindzer_SupplierProducts' => 1,
         'Mollie_Payment' => 1,
         'Mollie_HyvaCompatibility' => 1,
         'PayPal_Braintree' => 1,
