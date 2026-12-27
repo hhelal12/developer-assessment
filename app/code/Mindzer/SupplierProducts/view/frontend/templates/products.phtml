@@ -1,0 +1,27 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$viewModel = $block->getData('view_model');
+$data = $viewModel->getData();
+$lang = $viewModel->getLanguage();
+
+if (!$data['products']) {
+    return;
+}
+?>
+<section class="container my-8">
+    <h2 class="text-2xl font-semibold mb-4"><?= $escaper->escapeHtml(__('Supplier Products')) ?></h2>
+    <ul class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <?php foreach ($data['products'] as $product): ?>
+            <li class="border rounded p-4">
+                <p><?= $escaper->escapeHtml($product['name'][$lang] ?? $product['name']['en']) ?></p>
+                <p class="font-bold">
+                    <?= $escaper->escapeHtml($data['currency'] . ' ' . number_format($product['final_price'], 3)) ?>
+                </p>
+                <?php if (empty($product['is_in_stock'])): ?>
+                    <p class="text-sm"><?= $escaper->escapeHtml(__('Out of stock')) ?></p>
+                <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>
